@@ -38,15 +38,17 @@ summary::-webkit-details-marker{display:none}
 summary span:first-child{flex:1}
 summary:after{content:"▾";color:var(--gr)}
 details[open] summary:after{content:"▴"}
-.p{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--li)}
+.p{padding:11px 14px;border-top:1px solid var(--li)}
 .p.on{background:#fff4e3}
-.p>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.p>div:first-child{overflow-wrap:anywhere}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.d span{display:block;font-size:14px;color:var(--gr);margin-bottom:3px}
 .p b{display:block;font-weight:600;line-height:1.25}
-.q{display:flex;flex:none}
-.q button{width:44px;height:46px;border:1px solid #b9aa9a;background:#fff;font-size:22px;line-height:1}
+.q{display:flex}
+.q button{flex:none;width:44px;height:46px;border:1px solid #b9aa9a;background:#fff;font-size:22px;line-height:1}
 .q button:first-child{border-radius:10px 0 0 10px}
 .q button:last-child{border-radius:0 10px 10px 0}
-.q input{width:54px;height:46px;margin:0;border-radius:0;border-width:1px 0;text-align:center;padding:0;font-weight:700}
+.q input{flex:1;min-width:0;width:0;height:46px;margin:0;border-radius:0;border-width:1px 0;text-align:center;padding:0;font-weight:700}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--li);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .in{display:flex;align-items:center;gap:12px}
 .in div{flex:1;min-width:0;font-weight:700}
@@ -63,13 +65,10 @@ details[open] summary:after{content:"▴"}
 <!-- Une ligne par produit : référence | nom | format. "# " ouvre une rubrique. -->
 <script type="text/plain" data-f="InterResto">
 # Frites
-LUT9|Frites Lutosa 9/9 pré-salées|10 kg
-FRF1|Frites Lutosa 10/10 Xtra+|10 kg
 STAR9|Frites Star 9/9 pré-salées|10 kg
 CRISS|Criss cuts|10 kg (4 × 2,5 kg)
 FR3|Twisters|10 kg (4 × 2,5 kg)
 FR2|Rösti toasties|10 kg (4 × 2,5 kg)
-IRCRINCK|Frites crinkle 12 mm|12,5 kg
 # Viandes et poulet
 9724|Poulet frais halal, barquette|5 kg
 POUFF|Poulet frais Cirta|5 kg
@@ -206,10 +205,9 @@ FRER000003|Mozzarella julienne|2 kg
 FR88503|Emmental râpé|carton 10 × 1 kg
 FR506|Fromage fondu slices|88 tranches
 FR62088|Maroilles en tranches surgelé|1,1 kg
-# Pains et frites
+# Pains
 PA0013|Tortilla Antalya 30 cm|carton de 108
 PA23267|Maxi potato bun|carton de 24
-PDT006|Frites 9/9 pré-salées Ben's|10 kg
 # Sauces et épicerie
 HU004|Huile de tournesol avec anti-moussant|25 L
 SA0033|Andalouse Colona|2 × 4 L
@@ -258,7 +256,6 @@ EMBTPE|Bobine TPE 57×40|5 bobines
 # Surgelés
 2020|Fricadelle halal Belgout 85 g|40 pièces
 2339|Mexicanos Sombrero halal 140 g|15 pièces
-4420|Frites Lutosa 10/10|10 kg
 30454|Chèvre en tranches surgelé|500 g
 30463|Maroilles en tranches surgelé|1,1 kg
 # Crème
@@ -269,22 +266,26 @@ EMBTPE|Bobine TPE 57×40|5 bobines
 var TEL = "33658080888";
 var DATA = {};
 document.querySelectorAll("[data-f]").forEach(function(s){ DATA[s.dataset.f] = s.textContent; });
-var CLE = "eltacos-commandes-v1", S = {q:{}, nom:"", date:"", note:{}, plus:{}, der:{}}, ici = "", ouv = {};
+var CLE = "eltacos-commandes-v2", S = {q:{}, nom:"", date:"", note:{}, plus:{}, der:{}}, ici = "", ouv = {};
 try { Object.assign(S, JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) {}
+try { if (!localStorage.getItem(CLE)) { var V = JSON.parse(localStorage.getItem("eltacos-commandes-v1")) || {}; S.nom = V.nom || ""; S.plus = V.plus || {}; } } catch (e) {}
+var COL = ["c", "s"];
+function pris(p){ return S.q[p.k + "|c"] || S.q[p.k + "|s"]; }
+function ote(p){ COL.forEach(function(u){ delete S.q[p.k + "|" + u]; }); }
 function garde(){ try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} }
 var CAT = {};
 Object.keys(DATA).forEach(function(f){
   CAT[f] = []; var c;
   DATA[f].trim().split("\n").forEach(function(l){
     if (l.slice(0,2) === "# ") { c = {t:l.slice(2), p:[]}; CAT[f].push(c); return; }
-    var x = l.split("|"); c.p.push({r:x[0], n:x[1], f:x[2], k:f + "|" + x[0] + "|" + x[1]});
+    var x = l.split("|"); c.p.push({r:x[0], n:x[1], f:x[2], u:/Frites|Viandes|Panés|Pains|Fromages|Surgelés/.test(c.t) && !/( L|ml)$|brique|barquette/.test(x[1] + " " + x[2]) ? "sachet" : "unité", k:f + "|" + x[0] + "|" + x[1]});
   });
 });
 function rubriques(f){
-  var a = (S.plus[f] || []).map(function(n){ return {r:"", n:n, f:"", k:f + "|+|" + n, x:1}; });
+  var a = (S.plus[f] || []).map(function(n){ return {r:"", n:n, f:"", u:"unité", k:f + "|+|" + n, x:1}; });
   return a.length ? CAT[f].concat([{t:"Produits ajoutés", p:a}]) : CAT[f];
 }
-function nb(f){ var n = 0; rubriques(f).forEach(function(c){ c.p.forEach(function(p){ if (S.q[p.k]) n++; }); }); return n; }
+function nb(f){ var n = 0; rubriques(f).forEach(function(c){ c.p.forEach(function(p){ if (pris(p)) n++; }); }); return n; }
 function E(tag, o, kids){
   var e = document.createElement(tag);
   Object.keys(o || {}).forEach(function(k){
@@ -309,10 +310,10 @@ function texte(){
     if (!nb(f)) return;
     L.push("", "*" + f.toUpperCase() + "*");
     rubriques(f).forEach(function(c){
-      var a = c.p.filter(function(p){ return S.q[p.k]; });
+      var a = c.p.filter(function(p){ return pris(p); });
       if (!a.length) return;
       L.push("_" + c.t + "_");
-      a.forEach(function(p){ L.push("• " + S.q[p.k] + " × " + p.n + (p.f ? ", " + p.f : "") + (p.r ? " [" + p.r + "]" : "")); });
+      a.forEach(function(p){ L.push("• " + p.n + (p.f ? ", " + p.f : "") + (p.r ? " [" + p.r + "]" : "") + " : *" + COL.map(function(u){ var v = S.q[p.k + "|" + u]; return v ? v + " " + (u === "c" ? "carton" : p.u) + (v > 1 ? "s" : "") : ""; }).filter(Boolean).join(" + ") + "*"); });
     });
     if (S.note[f]) L.push("Note : " + S.note[f]);
   });
@@ -321,7 +322,7 @@ function texte(){
 function memo(){
   liste().forEach(function(f){
     if (!nb(f)) return;
-    var d = {}; rubriques(f).forEach(function(c){ c.p.forEach(function(p){ if (S.q[p.k]) d[p.k] = S.q[p.k]; }); });
+    var d = {}; rubriques(f).forEach(function(c){ c.p.forEach(function(p){ COL.forEach(function(u){ var k = p.k + "|" + u; if (S.q[k]) d[k] = S.q[k]; }); }); });
     S.der[f] = d;
   });
   garde();
@@ -330,24 +331,26 @@ GO.onclick = function(){
   memo();
   window.open("https://wa.me/" + TEL + "?text=" + encodeURIComponent(texte()), "_blank");
 };
-function ligne(p, maj){
-  var i = E("input", {type:"text", inputMode:"numeric", value:S.q[p.k] || "", placeholder:"0", "aria-label":"Quantité " + p.n});
+function pas(p, u, d, maj){
+  var nom = u === "c" ? "carton" : p.u, k = p.k + "|" + u;
+  var i = E("input", {type:"text", inputMode:"numeric", value:S.q[k] || "", placeholder:"0", "aria-label":p.n + ", quantité " + nom});
   function met(v){
     v = Math.min(999, Math.max(0, parseInt(v, 10) || 0));
-    if (v) S.q[p.k] = v; else delete S.q[p.k];
-    d.classList.toggle("on", !!v); garde(); maj(); total(); return v || "";
+    if (v) S.q[k] = v; else delete S.q[k];
+    d.classList.toggle("on", !!pris(p)); garde(); maj(); total(); return v || "";
   }
   i.oninput = function(){ met(i.value); };
-  i.onblur = function(){ i.value = S.q[p.k] || ""; };
+  i.onblur = function(){ i.value = S.q[k] || ""; };
+  function b(t, x){ return E("button", {textContent:t, "aria-label":p.n + ", " + (x > 0 ? "plus" : "moins") + " (" + nom + ")", onclick:function(){ i.value = met((S.q[k] || 0) + x); }}); }
+  return E("div", {}, [E("span", {textContent:nom.charAt(0).toUpperCase() + nom.slice(1)}), E("div", {className:"q"}, [b("−", -1), i, b("+", 1)])]);
+}
+function ligne(p, maj){
   var info = [p.f, p.r].filter(Boolean).join(" · ");
-  var d = E("div", {className:"p" + (S.q[p.k] ? " on" : "")}, [
+  var d = E("div", {className:"p" + (pris(p) ? " on" : "")}, [
     E("div", {}, [E("b", {textContent:p.n}), info && E("small", {textContent:info}),
       p.x && E("button", {className:"b", textContent:"Retirer", onclick:function(){
-        S.plus[ici] = S.plus[ici].filter(function(n){ return n !== p.n; }); delete S.q[p.k]; garde(); page(); }})]),
-    E("div", {className:"q"}, [
-      E("button", {textContent:"−", "aria-label":"Moins de " + p.n, onclick:function(){ i.value = met((S.q[p.k] || 0) - 1); }}), i,
-      E("button", {textContent:"+", "aria-label":"Plus de " + p.n, onclick:function(){ i.value = met((S.q[p.k] || 0) + 1); }})])
-  ]);
+        S.plus[ici] = S.plus[ici].filter(function(n){ return n !== p.n; }); ote(p); garde(); page(); }})])]);
+  d.append(E("div", {className:"d"}, COL.map(function(u){ return pas(p, u, d, maj); })));
   d.dataset.s = sans(p.n + " " + p.r);
   return d;
 }
@@ -362,7 +365,7 @@ function vider(){
   var b = E("button", {className:"b w", textContent:ici ? "Vider la commande " + ici : "Vider toutes les commandes"});
   b.onclick = function(){
     if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = "Appuie encore pour tout vider"; setTimeout(function(){ if (b.isConnected) { delete b.dataset.ok; b.textContent = "Vider la commande"; } }, 4000); return; }
-    liste().forEach(function(f){ rubriques(f).forEach(function(c){ c.p.forEach(function(p){ delete S.q[p.k]; }); }); delete S.note[f]; });
+    liste().forEach(function(f){ rubriques(f).forEach(function(c){ c.p.forEach(ote); }); delete S.note[f]; });
     S.date = ""; garde(); page();
   };
   return b;
@@ -391,13 +394,13 @@ function page(){
   M.append(E("button", {className:"b", textContent:"‹ Fournisseurs", onclick:function(){ location.hash = ""; }}),
     E("h1", {textContent:"Commande " + ici}), E("p", {textContent:"Laisse à 0 ce que tu ne commandes pas. Tout reste enregistré sur ce téléphone si tu fermes la page."}));
   var der = S.der[ici];
-  if (der) M.append(E("button", {className:"b w", textContent:"Reprendre la dernière commande (" + pl(Object.keys(der).length) + ")", onclick:function(){
-    rubriques(ici).forEach(function(c){ c.p.forEach(function(p){ delete S.q[p.k]; if (der[p.k]) S.q[p.k] = der[p.k]; }); }); garde(); page(); }}));
+  if (der) M.append(E("button", {className:"b w", textContent:"Reprendre la dernière commande (" + pl(new Set(Object.keys(der).map(function(k){ return k.slice(0, -2); })).size) + ")", onclick:function(){
+    rubriques(ici).forEach(function(c){ c.p.forEach(function(p){ ote(p); COL.forEach(function(u){ var k = p.k + "|" + u; if (der[k]) S.q[k] = der[k]; }); }); }); garde(); page(); }}));
   var rech = E("input", {type:"search", placeholder:"Chercher un produit", "aria-label":"Chercher un produit"});
   rech.style.margin = "0 0 14px"; M.append(rech);
   var blocs = rubriques(ici).map(function(c, j){
     var n = E("span", {className:"n"}), id = ici + j;
-    function maj(){ var k = c.p.filter(function(p){ return S.q[p.k]; }).length; n.hidden = !k; n.textContent = k; }
+    function maj(){ var k = c.p.filter(function(p){ return pris(p); }).length; n.hidden = !k; n.textContent = k; }
     var d = E("details", {open:!!ouv[id]}, [E("summary", {}, [E("span", {textContent:c.t}), n])].concat(c.p.map(function(p){ return ligne(p, maj); })));
     d.querySelector("summary").onclick = function(){ if (!rech.value) ouv[id] = !d.open; };
     d.dataset.id = id; maj(); M.append(d); return d;
@@ -418,7 +421,7 @@ function page(){
     E("form", {className:"add", onsubmit:function(e){
       e.preventDefault(); var n = nv.value.trim(), a = S.plus[ici] = S.plus[ici] || [];
       if (!n || a.indexOf(n) >= 0) return;
-      a.push(n); S.q[ici + "|+|" + n] = 1; ouv[ici + CAT[ici].length] = true; garde(); page();
+      a.push(n); S.q[ici + "|+|" + n + "|c"] = 1; ouv[ici + CAT[ici].length] = true; garde(); page();
     }}, [nv, E("button", {className:"b", textContent:"Ajouter"})])
   ]), E("div", {className:"box"}, [
     E("label", {}, ["Note pour cette commande", E("textarea", {rows:3, value:S.note[ici] || "", oninput:function(){ S.note[ici] = this.value.trim(); garde(); }})])
