@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3b2113">
+<title>Commandes El Tacos Béthune</title>
+<style>
+:root{--br:#3b2113;--or:#f28c1e;--bg:#f6f2ec;--li:#e4dbcf;--gr:#6f6258;--ve:#157f42}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#24160d;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:120px}
+header{background:var(--br);color:#fff;border-bottom:4px solid var(--or);padding:16px}
+header div,main,.in{max-width:640px;margin:0 auto}
+header b{font-size:24px;letter-spacing:-.02em}
+header span{display:block;color:#e8d9cb;font-size:15px}
+main{padding:16px}
+h1{font-size:27px;line-height:1.15;margin:12px 0 4px;letter-spacing:-.02em}
+p{margin:0 0 14px;color:var(--gr)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.card{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--li);border-radius:14px;padding:18px 16px;margin-bottom:12px}
+.card div{flex:1;min-width:0}
+.card strong{display:block;font-size:20px}
+.card small,.p small{color:var(--gr);font-size:14px}
+.n{background:var(--or);color:#24160d;border-radius:20px;padding:3px 11px;font-weight:700;font-size:15px;white-space:nowrap}
+.b{background:#fff;border:1px solid var(--li);border-radius:10px;padding:11px 14px;min-height:46px;font-weight:600}
+.w{width:100%;margin-bottom:10px}
+.box{background:#fff;border:1px solid var(--li);border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:15px;color:var(--gr);margin-bottom:10px}
+label:last-child{margin-bottom:0}
+input,textarea{width:100%;background:#fff;border:1px solid #b9aa9a;border-radius:10px;padding:11px 12px;margin-top:4px;font-size:17px;color:#24160d}
+details{background:#fff;border:1px solid var(--li);border-radius:14px;margin-bottom:12px}
+summary{display:flex;align-items:center;gap:10px;padding:16px 14px;font-weight:700;font-size:19px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span:first-child{flex:1}
+summary:after{content:"▾";color:var(--gr)}
+details[open] summary:after{content:"▴"}
+.p{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--li)}
+.p.on{background:#fff4e3}
+.p>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.p b{display:block;font-weight:600;line-height:1.25}
+.q{display:flex;flex:none}
+.q button{width:44px;height:46px;border:1px solid #b9aa9a;background:#fff;font-size:22px;line-height:1}
+.q button:first-child{border-radius:10px 0 0 10px}
+.q button:last-child{border-radius:0 10px 10px 0}
+.q input{width:54px;height:46px;margin:0;border-radius:0;border-width:1px 0;text-align:center;padding:0;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--li);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.in{display:flex;align-items:center;gap:12px}
+.in div{flex:1;min-width:0;font-weight:700}
+.go{background:var(--ve);color:#fff;border:0;border-radius:12px;padding:14px 16px;font-weight:700;min-height:50px}
+.go:disabled{background:#d9d2ca;color:#5f554c;cursor:default}
+.add{display:flex;gap:8px}
+.add input{margin:0;min-width:0}
+</style>
+</head>
+<body>
+<header><div><b>El Tacos Béthune</b><span>Commandes fournisseurs</span></div></header>
+<main id="m"></main>
+<div class="bar"><div class="in"><div id="t" aria-live="polite"></div><button class="go" id="go">Envoyer sur WhatsApp</button></div></div>
+<!-- Une ligne par produit : référence | nom | format. "# " ouvre une rubrique. -->
+<script type="text/plain" data-f="InterResto">
+# Frites
+LUT9|Frites Lutosa 9/9 pré-salées|10 kg
+FRF1|Frites Lutosa 10/10 Xtra+|10 kg
+STAR9|Frites Star 9/9 pré-salées|10 kg
+CRISS|Criss cuts|10 kg (4 × 2,5 kg)
+FR3|Twisters|10 kg (4 × 2,5 kg)
+FR2|Rösti toasties|10 kg (4 × 2,5 kg)
+IRCRINCK|Frites crinkle 12 mm|12,5 kg
+# Viandes et poulet
+9724|Poulet frais halal, barquette|5 kg
+POUFF|Poulet frais Cirta|5 kg
+LAMK800|Lamelles kebab premium|800 g
+EGRNIR|Viande égrenée|800 g
+V5|Merguez de bœuf Salimah|1 kg
+BACBF400|Bacon de bœuf coupe fine|400 g
+BACBCF|Bacon de bœuf coupe fine|500 g
+STKES45|Steak haché 45 g halal|6 kg
+INTSTK45|Steak Inter 45 g|4,5 kg
+BUR45|Steak burger de bœuf 45 g|4,5 kg
+INTSTK90|Steak Inter 90 g|4,5 kg
+STKS180|Steak Tasty 180 g|4,5 kg
+# Panés et snacks
+TENDACH80|Crispy strips tenders Achahada|800 g
+CRISTEND|Crispy tenders dip Tasty|
+VO21|Nuggets tempura|1 kg
+CORPREM|Cordon bleu chef premium|1 kg
+COR1K|Cordon bleu ID halal|1 kg
+COR5K|Cordon bleu volaille 125 g|5 kg
+FILETCR|Filet de poulet crunchy|0,96 kg
+MEXI|Mexicanos 140 g|20 pièces
+FRIC|Fricadelles 85 g|40 pièces
+COLIN|Colin fish & chips 80 g|1 kg
+VEG1|Falafel|50 pièces
+FR36|Mozza sticks|1 kg
+IRCA|Camembert bites|1 kg
+IRJA|Jalapeño bites|1 kg
+FARMCHILI|Chili cheese|1 kg
+IRONION|Onion rings|1 kg
+# Pains et tortillas
+TOR1|Tortilla Antalya 30 cm|colis de 108
+TOR9|Tortilla Factory 30 cm|colis de 108
+BUN1008|Double cut Americana|24 pièces
+1398|Bun Authentic Tasty 11,5 cm|30 pièces
+1399|Potato brioche 11,5 cm|30 pièces
+2375|Bun mega 16 cm|24 pièces
+2141|Bun sans sésame 10 cm|48 pièces
+GRLONG|Bun long Harrys|40 pièces
+# Fromages et crème
+9703|Crème Président 18 %|colis 6 × 1 L
+SAUCH1L|Sauce cheddar briquette|1 L
+FROF7|Emmental râpé|1 kg
+MAES|Mozza Maestrella|2,5 kg
+BURSL|Cheddar burger slices|90 tranches
+FRO4|Chèvre en tranches surgelé|500 g
+FRO1|Maroilles en tranches surgelé|500 g
+CHANT|Chantilly Debic|700 ml
+# Sauces
+COL3|Hannibal Colona|2 × 4 L
+COL4|Mayo dressing Colona|2 × 4 L
+COL6|Pitta Colona|2 × 4 L
+COL7|Ketchup Colona|2 × 4 L
+COL14|Big burger Colona|2 × 4 L
+AUTH7|Tikka curry|900 ml
+AUTH8|Chicken bacon|900 ml
+AUTH10|Magic grill|900 ml
+TASTY20|Tasty burger, seau|5 L
+CEN011|Sauce soja sucrée|1 L
+PIMDOUVOL|Sauce sucrée pimentée volaille|4,5 L
+# Épicerie
+HUI10L|Huile de tournesol|10 L
+CEN024|Riz parfumé Angkor|20 kg
+OIGFT|Oignons crispy|500 g
+FM002|Oignons caramélisés|740 g
+CON9INT|Salade de concombre|2,4 kg
+# Desserts
+DOLCE1|Tiramisu Nutella|12 pièces
+DOLCE2|Tiramisu caramel|12 pièces
+DOLCE8|Tiramisu Oreo|12 pièces
+DES8|Tarte au Daim|12 parts
+GLPRVAN|Glace vanille premium|5 L
+TROMPE1|Trompe-l'œil pistache|
+TROMPE2|Trompe-l'œil fraise|
+TROMPE4|Trompe-l'œil mangue|
+TROMPE6|Trompe-l'œil citron|
+TROMPE7|Trompe-l'œil cacahuète|
+# Boissons
+BOI1|Pepsi|24 × 33 cl
+BOI2|Pepsi Max|24 × 33 cl
+PEPCH|Pepsi Cherry|24 × 33 cl
+BOI3|7UP|24 × 33 cl
+BOI4|7UP Mojito|24 × 33 cl
+BOI10|7UP Cherry|24 × 33 cl
+7UPC|7UP Cocktail exotique|24 × 33 cl
+LIPTON|Lipton pêche|24 × 33 cl
+FRAMB|Lipton framboise|24 × 33 cl
+LIPTON|Lipton tropical|24 × 33 cl
+BOI42|Orangina|24 × 33 cl
+BOI111|Oasis poire|24 × 33 cl
+BOI56|Oasis pomme cassis framboise|24 × 33 cl
+PEDADA|Dada pêche|24 × 33 cl
+BOI99|San Pellegrino|24 × 50 cl
+# Emballages et hygiène
+SAC22|Sac kraft petit 22×10×28|250 pièces
+SAC28|Sac kraft grand 17×29|250 pièces
+GAR051|Sachets burger alu 14+7×22|500 pièces
+2448|Boîte wrap|100 pièces
+2870|Pot à pâtes blanc 780 cc|50 pièces
+POTCART850|Bol kraft 850 ml|50 pièces
+POTCART100|Bol kraft 1000 ml|50 pièces
+BOL43K|Bol kraft 1300 ml|50 pièces
+GAR041|Barquette noire 240 g|200 pièces
+ALU670COUV|Barquette alu 670 + couvercle|100 pièces
+POT30|Pot sauce 30 cc + couvercle|50 pièces
+PF400|Pot Fast cristal 400 ml|50 pièces
+DOMEPF|Dôme Pot Fast avec trou|50 pièces
+EM161|Cuillères à soupe noires|50 pièces
+EM163|Cuillères à dessert noires|50 pièces
+EM97|Papier plateau 32,5×25|10 kg
+9373|Aluminium 30 cm|1 rouleau
+EM91|Film étirable 300 × 0,45|1 rouleau
+EM92|Bobine TPE 57×40|5 bobines
+EM93|Bobine caisse 80×80|5 bobines
+HY14|Sacs poubelle 130 L|1 rouleau
+DEG02|Dégraissant|750 ml
+</script>
+<script type="text/plain" data-f="Marcali">
+# Viandes et panés
+VO600|Filet de poulet frais|barquette 5 kg
+VI012|Viande égrenée topping bœuf halal|1 kg
+VI151H|Viande égrenée 100 % bœuf|carton 5 kg
+VO751|Merguez tranchées halal|1 kg
+VO357|Cordon bleu de dinde 100 g|carton 5 kg
+VO154|Cordon de volaille 125 g halal|carton 5 kg
+VO710|Nuggets de poulet 22 g|carton 6 × 1 kg
+PC017|Mozzarella sticks|1 kg
+PC026|Falafel 23 g|1,15 kg
+# Fromages et crème
+FR307|Crème Président 18 %|carton 6 × 1 L
+FR133|Sauce cheddar Dairymaid|brique 1 kg
+FR306|Mozzarella Maestrella râpée|2,5 kg
+FRER000003|Mozzarella julienne|2 kg
+FR88503|Emmental râpé|carton 10 × 1 kg
+FR506|Fromage fondu slices|88 tranches
+FR62088|Maroilles en tranches surgelé|1,1 kg
+# Pains et frites
+PA0013|Tortilla Antalya 30 cm|carton de 108
+PA23267|Maxi potato bun|carton de 24
+PDT006|Frites 9/9 pré-salées Ben's|10 kg
+# Sauces et épicerie
+HU004|Huile de tournesol avec anti-moussant|25 L
+SA0033|Andalouse Colona|2 × 4 L
+SA0076|Oignon poivron Colona|1 tube
+18HAR.15|Harissa Cap Bon|135 g
+18HAR.16|Harissa Cap Bon|380 g
+LE404|Oignons frits|500 g
+# Desserts
+DE520|Crêpes sucrées 35 cm|carton de 50
+DE410|Gaufre de Bruxelles|carton de 24
+DE403|Topping chocolat|1 L
+# Boissons
+BO015|Eau Cristaline|24 × 50 cl
+BO024|Cristaline gazeuse|24 × 50 cl
+BO018|Cristaline fraise|24 × 50 cl
+BO172|Dada cerise|24 × 33 cl
+# Emballages
+EMB8657014|Sacs cabas kraft 22×10×28|250 pièces
+EMBHB10C|Boîte sandwich carton|2 × 100 pièces
+EMB8704027|Étui wrap|100 pièces
+EMB8704036|Chicken box moyenne|100 pièces
+EMB23491|Barquette carton 480 g|200 pièces
+EMB22977|Barquette frites 180 g|200 pièces
+EMBCARO161PN|Boîte part de tarte|30 pièces
+GOB MILK 40|Gobelet milkshake 400 ml|50 pièces
+DOME MILK TROU|Dôme gobelet milkshake|50 pièces
+EMB19222|Porte-gobelets (2)|100 pièces
+ALU30200|Aluminium 200 × 0,29 m|1 boîte
+EMBTPE|Bobine TPE 57×40|5 bobines
+</script>
+<script type="text/plain" data-f="Ryal">
+# Sauces
+5005|Mayo dressing (mayo snack)|2 × 4 L
+5374|Ketchup|2 × 4 L
+5337|Big burger|2 × 4 L
+5798|Hannibal|2 × 4 L
+5650|Pita ail|2 × 4 L
+5535|Andalouse|2 × 4 L
+5425|Barbecue|2 × 4 L
+5246|Médina|2 × 4 L
+|Algérienne|2 × 4 L
+|Samouraï|2 × 4 L
+5235|Curry La frite c'est la fête|3 L
+5206|Sauce Ch'ti|2,9 L
+|Harissa|1 pot
+# Surgelés
+2020|Fricadelle halal Belgout 85 g|40 pièces
+2339|Mexicanos Sombrero halal 140 g|15 pièces
+4420|Frites Lutosa 10/10|10 kg
+30454|Chèvre en tranches surgelé|500 g
+30463|Maroilles en tranches surgelé|1,1 kg
+# Crème
+|Crème Président|pack 6 × 1 L
+</script>
+<script>
+// Pour changer le numéro qui reçoit les commandes : format international, sans + ni espaces
+var TEL = "33658080888";
+var DATA = {};
+document.querySelectorAll("[data-f]").forEach(function(s){ DATA[s.dataset.f] = s.textContent; });
+var CLE = "eltacos-commandes-v1", S = {q:{}, nom:"", date:"", note:{}, plus:{}, der:{}}, ici = "", ouv = {};
+try { Object.assign(S, JSON.parse(localStorage.getItem(CLE)) || {}); } catch (e) {}
+function garde(){ try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} }
+var CAT = {};
+Object.keys(DATA).forEach(function(f){
+  CAT[f] = []; var c;
+  DATA[f].trim().split("\n").forEach(function(l){
+    if (l.slice(0,2) === "# ") { c = {t:l.slice(2), p:[]}; CAT[f].push(c); return; }
+    var x = l.split("|"); c.p.push({r:x[0], n:x[1], f:x[2], k:f + "|" + x[0] + "|" + x[1]});
+  });
+});
+function rubriques(f){
+  var a = (S.plus[f] || []).map(function(n){ return {r:"", n:n, f:"", k:f + "|+|" + n, x:1}; });
+  return a.length ? CAT[f].concat([{t:"Produits ajoutés", p:a}]) : CAT[f];
+}
+function nb(f){ var n = 0; rubriques(f).forEach(function(c){ c.p.forEach(function(p){ if (S.q[p.k]) n++; }); }); return n; }
+function E(tag, o, kids){
+  var e = document.createElement(tag);
+  Object.keys(o || {}).forEach(function(k){
+    if (k.slice(0,5) === "aria-") e.setAttribute(k, o[k]); else e[k] = o[k];
+  });
+  (kids || []).forEach(function(c){ if (c) e.append(c); });
+  return e;
+}
+var M = document.getElementById("m"), T = document.getElementById("t"), GO = document.getElementById("go");
+function pl(n){ return n + (n > 1 ? " produits" : " produit"); }
+function liste(){ return ici ? [ici] : Object.keys(DATA); }
+function total(){
+  var n = liste().reduce(function(a, f){ return a + nb(f); }, 0);
+  T.textContent = n ? pl(n) : "Rien de choisi";
+  GO.disabled = !n;
+}
+function texte(){
+  var L = ["*COMMANDE EL TACOS BÉTHUNE*"];
+  if (S.nom) L.push("Par : " + S.nom);
+  if (S.date) L.push("Pour le : " + S.date.split("-").reverse().join("/"));
+  liste().forEach(function(f){
+    if (!nb(f)) return;
+    L.push("", "*" + f.toUpperCase() + "*");
+    rubriques(f).forEach(function(c){
+      var a = c.p.filter(function(p){ return S.q[p.k]; });
+      if (!a.length) return;
+      L.push("_" + c.t + "_");
+      a.forEach(function(p){ L.push("• " + S.q[p.k] + " × " + p.n + (p.f ? ", " + p.f : "") + (p.r ? " [" + p.r + "]" : "")); });
+    });
+    if (S.note[f]) L.push("Note : " + S.note[f]);
+  });
+  return L.join("\n");
+}
+function memo(){
+  liste().forEach(function(f){
+    if (!nb(f)) return;
+    var d = {}; rubriques(f).forEach(function(c){ c.p.forEach(function(p){ if (S.q[p.k]) d[p.k] = S.q[p.k]; }); });
+    S.der[f] = d;
+  });
+  garde();
+}
+GO.onclick = function(){
+  memo();
+  window.open("https://wa.me/" + TEL + "?text=" + encodeURIComponent(texte()), "_blank");
+};
+function ligne(p, maj){
+  var i = E("input", {type:"text", inputMode:"numeric", value:S.q[p.k] || "", placeholder:"0", "aria-label":"Quantité " + p.n});
+  function met(v){
+    v = Math.min(999, Math.max(0, parseInt(v, 10) || 0));
+    if (v) S.q[p.k] = v; else delete S.q[p.k];
+    d.classList.toggle("on", !!v); garde(); maj(); total(); return v || "";
+  }
+  i.oninput = function(){ met(i.value); };
+  i.onblur = function(){ i.value = S.q[p.k] || ""; };
+  var info = [p.f, p.r].filter(Boolean).join(" · ");
+  var d = E("div", {className:"p" + (S.q[p.k] ? " on" : "")}, [
+    E("div", {}, [E("b", {textContent:p.n}), info && E("small", {textContent:info}),
+      p.x && E("button", {className:"b", textContent:"Retirer", onclick:function(){
+        S.plus[ici] = S.plus[ici].filter(function(n){ return n !== p.n; }); delete S.q[p.k]; garde(); page(); }})]),
+    E("div", {className:"q"}, [
+      E("button", {textContent:"−", "aria-label":"Moins de " + p.n, onclick:function(){ i.value = met((S.q[p.k] || 0) - 1); }}), i,
+      E("button", {textContent:"+", "aria-label":"Plus de " + p.n, onclick:function(){ i.value = met((S.q[p.k] || 0) + 1); }})])
+  ]);
+  d.dataset.s = sans(p.n + " " + p.r);
+  return d;
+}
+function sans(s){ return s.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function champs(){
+  return E("div", {className:"box"}, [
+    E("label", {}, ["Ton prénom", E("input", {value:S.nom, autocomplete:"given-name", oninput:function(){ S.nom = this.value.trim(); garde(); }})]),
+    E("label", {}, ["Livraison souhaitée", E("input", {type:"date", value:S.date, oninput:function(){ S.date = this.value; garde(); }})])
+  ]);
+}
+function vider(){
+  var b = E("button", {className:"b w", textContent:ici ? "Vider la commande " + ici : "Vider toutes les commandes"});
+  b.onclick = function(){
+    if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = "Appuie encore pour tout vider"; setTimeout(function(){ if (b.isConnected) { delete b.dataset.ok; b.textContent = "Vider la commande"; } }, 4000); return; }
+    liste().forEach(function(f){ rubriques(f).forEach(function(c){ c.p.forEach(function(p){ delete S.q[p.k]; }); }); delete S.note[f]; });
+    S.date = ""; garde(); page();
+  };
+  return b;
+}
+function copier(){
+  var b = E("button", {className:"b w", textContent:"Copier le message"});
+  b.onclick = function(){
+    var ok = function(){ b.textContent = "Message copié"; }, non = function(){ b.textContent = "Copie impossible, utilise WhatsApp"; };
+    try { navigator.clipboard.writeText(texte()).then(ok, non); } catch (e) { non(); }
+  };
+  return b;
+}
+function page(){
+  M.textContent = "";
+  if (!ici) {
+    M.append(E("h1", {textContent:"Commandes"}), E("p", {textContent:"Choisis le fournisseur, mets les quantités, puis envoie à Monir sur WhatsApp."}));
+    Object.keys(DATA).forEach(function(f){
+      var n = nb(f);
+      M.append(E("button", {className:"card", onclick:function(){ location.hash = f; }}, [
+        E("div", {}, [E("strong", {textContent:f}), E("small", {textContent:CAT[f].map(function(c){ return c.t; }).join(", ")})]),
+        n ? E("span", {className:"n", textContent:pl(n)}) : E("span", {textContent:"›"})]));
+    });
+    M.append(champs(), copier(), vider());
+    total(); return;
+  }
+  M.append(E("button", {className:"b", textContent:"‹ Fournisseurs", onclick:function(){ location.hash = ""; }}),
+    E("h1", {textContent:"Commande " + ici}), E("p", {textContent:"Laisse à 0 ce que tu ne commandes pas. Tout reste enregistré sur ce téléphone si tu fermes la page."}));
+  var der = S.der[ici];
+  if (der) M.append(E("button", {className:"b w", textContent:"Reprendre la dernière commande (" + pl(Object.keys(der).length) + ")", onclick:function(){
+    rubriques(ici).forEach(function(c){ c.p.forEach(function(p){ delete S.q[p.k]; if (der[p.k]) S.q[p.k] = der[p.k]; }); }); garde(); page(); }}));
+  var rech = E("input", {type:"search", placeholder:"Chercher un produit", "aria-label":"Chercher un produit"});
+  rech.style.margin = "0 0 14px"; M.append(rech);
+  var blocs = rubriques(ici).map(function(c, j){
+    var n = E("span", {className:"n"}), id = ici + j;
+    function maj(){ var k = c.p.filter(function(p){ return S.q[p.k]; }).length; n.hidden = !k; n.textContent = k; }
+    var d = E("details", {open:!!ouv[id]}, [E("summary", {}, [E("span", {textContent:c.t}), n])].concat(c.p.map(function(p){ return ligne(p, maj); })));
+    d.querySelector("summary").onclick = function(){ if (!rech.value) ouv[id] = !d.open; };
+    d.dataset.id = id; maj(); M.append(d); return d;
+  });
+  var rien = E("p", {textContent:"Aucun produit trouvé. Tu peux l'ajouter plus bas.", hidden:true}); M.append(rien);
+  rech.oninput = function(){
+    var s = sans(rech.value.trim()), vu = 0;
+    blocs.forEach(function(d){
+      var k = 0;
+      d.querySelectorAll(".p").forEach(function(l){ var o = l.dataset.s.indexOf(s) >= 0; l.hidden = !o; if (o) k++; });
+      d.hidden = !k; d.open = s ? k > 0 : !!ouv[d.dataset.id]; vu += k;
+    });
+    rien.hidden = vu > 0;
+  };
+  var nv = E("input", {placeholder:"Nom et format du produit", "aria-label":"Produit à ajouter"});
+  M.append(E("div", {className:"box"}, [
+    E("label", {textContent:"Un produit manque ? Ajoute-le"}),
+    E("form", {className:"add", onsubmit:function(e){
+      e.preventDefault(); var n = nv.value.trim(), a = S.plus[ici] = S.plus[ici] || [];
+      if (!n || a.indexOf(n) >= 0) return;
+      a.push(n); S.q[ici + "|+|" + n] = 1; ouv[ici + CAT[ici].length] = true; garde(); page();
+    }}, [nv, E("button", {className:"b", textContent:"Ajouter"})])
+  ]), E("div", {className:"box"}, [
+    E("label", {}, ["Note pour cette commande", E("textarea", {rows:3, value:S.note[ici] || "", oninput:function(){ S.note[ici] = this.value.trim(); garde(); }})])
+  ]), champs(), copier(), vider());
+  total();
+}
+function va(){ var f = decodeURIComponent(location.hash.slice(1)); ici = DATA[f] ? f : ""; page(); scrollTo(0, 0); }
+addEventListener("hashchange", va);
+va();
+</script>
+</body>
+</html>
